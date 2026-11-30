@@ -6,6 +6,7 @@ import { Toolkit } from "@/components/toolkit/toolkit";
 import { Projects } from "@/components/projects/projects";
 import { Contact } from "@/components/contact/contact";
 import { Testimonials } from "@/components/testimonials/testimonials";
+import { Game } from "@/components/game/game";
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
         <Toolkit />
         <Testimonials />
         <Contact />
+        <Game />
       </main>
       <footer className="site-footer section-shell mx-auto">
         <a href="#main" className="footer-name leading-[1.25] tracking-[-0.08em] flex justify-between font-medium">

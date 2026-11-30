@@ -2,7 +2,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Avatar } from "@/components/ui/avatar";
 import { BrandIcon } from "@/components/ui/brand-icon";
-import { ResponsiveCarousel } from "@/components/ui/responsive-carousel";
+import { CarouselWrapper } from "../ui/carousel-wrapper";
 import { testimonials } from "./data";
 
 export function Testimonials() {
@@ -20,16 +20,22 @@ export function Testimonials() {
           Good work is<br /><em>a team effort.</em>
         </h2>
         <p>
-          A space for the people I’ve built with.<br />
-          Different perspectives. Shared work.
+          A space for the people I’ve built and learnt with.<br />
+          Different perspectives. Shared goal.
         </p>
       </div>
       <div className="testimonials-carousel">
-        <ResponsiveCarousel
+        <CarouselWrapper
           items={testimonials}
           keyExtractor={(item) => item.id}
           label="Collaborator testimonials"
           interval={8000}
+          gap={20}
+          breakpoints={{
+            700: { slidesPerView: 2 },
+            960: { slidesPerView: 3 },
+            1168: { slidesPerView: 4 },
+          }}
           renderItem={(item) => (
             <article className="testimonial-slide flex h-full flex-col">
               <span

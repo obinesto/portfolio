@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#edf1f3"/>
+  <path d="M64 76H1136M64 520H1136" stroke="#b9c7cf"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#18313d">
+    <text x="64" y="50" font-size="18" letter-spacing="1">FULL STACK ENGINEER</text>
+    <text x="1136" y="50" font-size="17" text-anchor="end" fill="#526775">UTC+1</text>
+    <text x="60" y="213" font-size="100" font-weight="600" letter-spacing="-6">Cyprian Obi</text>
+    <text x="64" y="321" font-size="54" letter-spacing="-2">Transforming ideas</text>
+    <text x="61" y="387" font-family="Georgia,'Times New Roman',serif" font-size="62" font-style="italic" letter-spacing="-2" fill="#3147c7">into something people use.</text>
+    <text x="64" y="460" font-size="22" fill="#526775">Applications • APIs • Useful Products</text>
+    <text x="64" y="574" font-family="'Courier New',monospace" font-size="22">me.obinestotech.com</text>
+    <text x="1136" y="574" font-size="18" text-anchor="end" fill="#526775">Let’s talk.</text>
+  </g>
+  <rect x="946" y="145" width="190" height="190" fill="#d5dfe6"/>
+  <rect x="934" y="133" width="190" height="190" fill="#18313d"/>
+  <path d="M978 279L1080 177M987 177H1080V270" fill="none" stroke="#edf1f3" stroke-width="10"/>
+</svg>

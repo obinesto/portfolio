@@ -1,14 +1,14 @@
 "use client";
 import Image from "next/image";
 import { Plus } from "lucide-react";
-import { ResponsiveCarousel } from "@/components/ui/responsive-carousel";
+import { CarouselWrapper } from "../ui/carousel-wrapper";
 import { photos } from "./data";
 
-export function PortraitCarousel() {
+export function CarouselPortrait() {
   return (
     <figure className="hero-portrait max-w-[360px] min-w-0 w-full">
       <div className="portrait-frame p-[9px] relative bg-paper">
-        <ResponsiveCarousel
+        <CarouselWrapper
           items={photos}
           keyExtractor={(photo) => photo.image.src}
           label="Portrait photographs"
@@ -30,15 +30,11 @@ export function PortraitCarousel() {
           className="portrait-cross pointer-events-none absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 text-accent"
           aria-hidden="true"
         >
-          <Plus
-            size={80}
-            strokeWidth={1.5}
-            aria-hidden="true"
-          />
+          <Plus size={80} strokeWidth={1.0} aria-hidden="true" />
         </span>
       </div>
       <figcaption>
-        <span>The person behind the code</span>
+        <span>Moments behind the code</span>
         <span>Nigeria · UTC +1</span>
       </figcaption>
     </figure>

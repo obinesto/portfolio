@@ -127,7 +127,7 @@ export const groups = [
   {
     "label": "Practice",
     "title": "Build, check, improve.",
-    "description": "Version control, focused tests and practical debugging—whether starting something new or joining an existing codebase.",
+    "description": "Version control, focused tests and practical debugging, whether starting something new or joining an existing codebase.",
     "tools": [
       {
         "name": "Git",

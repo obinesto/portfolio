@@ -44,18 +44,18 @@ export const projectsData = {
     },
     {
       id: "carousel",
-      title: "React Infinite Scroll Carousel",
+      title: "React Carousel",
       category: "Open source / Component engineering",
       summary:
-        "A typed React component for a repeating, responsive experience.",
+        "Keep more content within reach, on any screen.",
       description:
-        "I built a generic carousel API with ESM and CommonJS outputs, responsive looping, and tests for edge cases and lifecycle cleanup.",
+        "Turn images, products or testimonials into galleries people can browse at their own pace. Adapts to the available space, with touch, keyboard and playback controls that make exploring feel natural.",
       technologies: ["React", "TypeScript", "Jest", "Testing Library"],
-      link: "https://www.npmjs.com/package/@obinesto/react-infinite-scroll-carousel",
+      link: "https://www.npmjs.com/package/@obinesto/react-carousel",
       linkLabel: "Explore",
-      source: "https://github.com/obinesto/react-infinite-scroll-carousel",
+      source: "https://github.com/obinesto/react-carousel",
       detail:
-        "The work includes timer and ResizeObserver cleanup, typed props, and tests around boundary conditions. The interactive sketch alongside this description illustrates the looping idea.",
+        "A typed React package with responsive layouts, continuous looping, custom controls and reduced-motion support. ESM and CommonJS builds support different setups, with tests for navigation, measurement and lifecycle cleanup.",
     },
     {
       id: "ihub",

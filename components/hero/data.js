@@ -33,7 +33,12 @@ export const heroData = {
   lastName: "Obi",
   role: "Full Stack Engineer / Nigeria",
   intro: "A curious mind. A practical approach.",
-  description: "I’m Cyprian, a Full Stack Engineer. I turn complex requirements into useful products—and keep improving them after the first release.",
+  headline: [
+    { text: "I transform", accent: false },
+    { text: "ideas into", accent: false },
+    { text: "useful products.", accent: true },
+  ],
+  description: "I’m Cyprian, a Full Stack Engineer. I turn complex requirements into useful products and keep improving them afterwards.",
   resume: "/resume/download",
   principles: ["New ideas, made real", "Existing products, made better", "Thoughtful engineering"],
 };

@@ -18,11 +18,11 @@ const robotoMono = localFont({
 
 export const metadata = {
   metadataBase: new URL("https://me.obinestotech.com"),
-  title: "Cyprian Obi — Full Stack Engineer",
+  title: "Cyprian Obi | Full Stack Engineer",
   description:
     "Full Stack Engineer in Nigeria, building digital products from early requirements through delivery and continued improvement. Explore selected work and get in touch.",
   openGraph: {
-    title: "Cyprian Obi — Full Stack Engineer",
+    title: "Cyprian Obi | Full Stack Engineer",
     description:
       "Digital products built with care, from the experience people see to the systems they depend on. Selected work by Cyprian Obi.",
     url: "https://me.obinestotech.com",
@@ -30,13 +30,20 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/profile.jpg",
-        width: 1744,
-        height: 1527,
-        alt: "Cyprian Obi",
+        url: "/social-preview.png",
+        width: 1200,
+        height: 630,
+        alt: "Cyprian Obi, Full Stack Engineer. Transforming ideas into something people use.",
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cyprian Obi | Full Stack Engineer",
+    description: "Web applications, APIs, and product engineering. Explore my work and get in touch.",
+    images: ["/social-preview.png"],
+  },
+  alternates: { canonical: "/" },
 };
 
 export default function RootLayout({ children }) {

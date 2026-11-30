@@ -1,18 +1,18 @@
 "use client";
-import { ResponsiveCarousel } from "@/components/ui/responsive-carousel";
+import { CarouselWrapper } from "../ui/carousel-wrapper";
 import { slides } from "./data";
 
 export function CarouselDemo() {
   return (
     <div
       className="carousel-demo w-[88%] min-w-0"
-      aria-label="React Infinite Scroll Carousel demo"
+      aria-label="React Carousel demo"
     >
       <div className="demo-top pb-3 flex justify-between">
         <span>Try the carousel</span>
         <span aria-hidden="true">↔</span>
       </div>
-      <ResponsiveCarousel
+      <CarouselWrapper
         items={slides}
         keyExtractor={(slide) => slide.number}
         label="Project demonstration"
