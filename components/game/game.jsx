@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useReducer, useRef, useState } from "react";
+import { getImageProps } from "next/image";
 import {
   ArrowRight,
   Check,
@@ -18,6 +19,13 @@ import {
 import { gameData } from "./data";
 import { DancingDoll } from "./dancing-doll";
 
+const tracks = [
+  ...new Set([
+    ...gameData.puzzles.map((puzzle) => puzzle.audio),
+    gameData.lossAudio,
+  ]),
+].filter(Boolean);
+
 export function Game() {
   const [round, dispatch] = useReducer(
     transitionRound,
@@ -26,6 +34,8 @@ export function Game() {
   );
   const [muted, setMuted] = useState(false);
   const [soundBlocked, setSoundBlocked] = useState(false);
+  const [soundLoading, setSoundLoading] = useState(false);
+  const [mediaWarm, setMediaWarm] = useState(false);
   const buttons = useRef([]);
   const audioRef = useRef(null);
   const consoleRef = useRef(null);
@@ -35,6 +45,11 @@ export function Game() {
   const soundtrack = lost
     ? gameData.lossAudio
     : gameData.puzzles[round.index].audio;
+  const nextTrack = gameData.puzzles[(round.index + 1) % gameData.puzzles.length].audio;
+  const soundActive = round.phase === "playing" || lost;
+  const warmTracks = mediaWarm
+    ? [soundtrack, gameData.lossAudio, round.phase !== "ready" ? nextTrack : null]
+    : [];
   const soundLabel = soundBlocked
     ? "Play sound"
     : muted
@@ -47,15 +62,48 @@ export function Game() {
   const time = `${Math.floor(round.remaining / 60)}:${String(round.remaining % 60).padStart(2, "0")}`;
 
   useEffect(() => {
+    if (navigator.connection?.saveData || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setMediaWarm(true);
+        const image = new window.Image();
+        image.fetchPriority = "low";
+        image.src = getImageProps({
+          src: gameData.lossImage,
+          alt: "",
+          width: 160,
+          height: 240,
+        }).props.src;
+        image.decode().catch(() => {
+          // A failed warmup must not prevent gameplay or later image loading.
+        });
+        observer.disconnect();
+      },
+      { rootMargin: "900px" },
+    );
+    observer.observe(consoleRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const audio = audioRef.current;
     if (round.phase === "lost" && audio) {
       audio.volume = 0.2;
       if (!audio.muted) {
         audio
           .play()
-          .then(() => setSoundBlocked(false))
+          .then(() => {
+            if (audioRef.current === audio) {
+              setSoundBlocked(false);
+              setSoundLoading(false);
+            }
+          })
           .catch((error) => {
-            if (error.name !== "AbortError") setSoundBlocked(true);
+            if (audioRef.current === audio && error.name !== "AbortError") {
+              setSoundBlocked(true);
+              setSoundLoading(false);
+            }
           });
       }
       return () => {
@@ -93,9 +141,18 @@ export function Game() {
     if (!audio) return;
     audio.volume = 0.2;
     setSoundBlocked(false);
-    audio.play().catch((error) => {
-      if (error.name !== "AbortError") setSoundBlocked(true);
-    });
+    setSoundLoading(true);
+    audio
+      .play()
+      .then(() => {
+        if (audioRef.current === audio) setSoundLoading(false);
+      })
+      .catch((error) => {
+        if (audioRef.current === audio && error.name !== "AbortError") {
+          setSoundBlocked(true);
+          setSoundLoading(false);
+        }
+      });
   }
 
   function flip(index) {
@@ -107,6 +164,7 @@ export function Game() {
   function toggleSound() {
     const nextMuted = soundBlocked ? false : !muted;
     setMuted(nextMuted);
+    if (nextMuted) setSoundLoading(false);
     if (audioRef.current) audioRef.current.muted = nextMuted;
     if (!nextMuted && (round.phase === "playing" || round.phase === "lost")) {
       playSound();
@@ -116,6 +174,7 @@ export function Game() {
   function restart(type, index) {
     dispatch({ type, index, puzzle: gameData.puzzles[index] });
     setSoundBlocked(false);
+    setSoundLoading(false);
   }
 
   function moveFocus(event, index) {
@@ -162,15 +221,47 @@ export function Game() {
           ref={consoleRef}
           className="game-console relative w-full max-w-[440px] justify-self-end border border-line bg-surface p-7 max-[800px]:justify-self-start max-[420px]:p-5"
         >
-          {soundtrack && (
+          {tracks.map((source) => (
             <audio
-              key={soundtrack}
-              ref={audioRef}
-              src={soundtrack}
-              preload="none"
-              loop={!lost}
+              key={source}
+              ref={source === soundtrack ? audioRef : undefined}
+              src={source}
+              preload={
+                warmTracks.includes(source) || (source === soundtrack && soundActive)
+                  ? "auto"
+                  : "none"
+              }
+              loop={source !== gameData.lossAudio}
               muted={muted}
+              onPlaying={() => {
+                if (source === soundtrack) {
+                  setSoundLoading(false);
+                  setSoundBlocked(false);
+                }
+              }}
+              onWaiting={() => {
+                if (source === soundtrack && soundActive && !muted) {
+                  setSoundLoading(true);
+                }
+              }}
+              onEnded={() => {
+                if (source === soundtrack) setSoundLoading(false);
+              }}
+              onError={() => {
+                if (source === soundtrack && soundActive && !muted) {
+                  setSoundLoading(false);
+                  setSoundBlocked(true);
+                }
+              }}
             />
+          ))}
+          {soundLoading && !muted && soundActive && (
+            <span
+              role="status"
+              className="absolute bottom-2 left-0 right-0 text-center font-mono text-[10px] text-muted"
+            >
+              Loading sound…
+            </span>
           )}
           <div
             className={lost ? "invisible" : undefined}

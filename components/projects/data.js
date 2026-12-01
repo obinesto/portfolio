@@ -1,12 +1,14 @@
-import apodImg from "@/assets/images/projects/apod.png";
-import cryptocoinImg from "@/assets/images/projects/cryptocoin.png";
-import fitnessPalImg from "@/assets/images/projects/fitness-pal.png"
-import foreverConnectedImg from "@/assets/images/projects/forever-connected.png"
-import funbxImg from "@/assets/images/projects/funbx.png"
-import gymStudioImg from "@/assets/images/projects/gym-studio.png";
-import ihubImg from "@/assets/images/projects/ihub.png"
-import platfomImg from "@/assets/images/projects/platfom.png"
-import taskManagerImg from "@/assets/images/projects/task-manager.png";
+import { images } from "@/assets/generated/media.mjs";
+
+const apodImg = images["projects/apod"];
+const cryptocoinImg = images["projects/cryptocoin"];
+const fitnessPalImg = images["projects/fitness-pal"];
+const foreverConnectedImg = images["projects/forever-connected"];
+const funbxImg = images["projects/funbx"];
+const gymStudioImg = images["projects/gym-studio"];
+const ihubImg = images["projects/ihub"];
+const platfomImg = images["projects/platfom"];
+const taskManagerImg = images["projects/task-manager"];
 
 export const projectsData = {
   featured: [

@@ -1,8 +1,10 @@
-import photoOne from "@/assets/images/about/about-1.jpg";
-import photoTwo from "@/assets/images/about/about-2.jpg";
-import photoThree from "@/assets/images/about/about-3.jpg";
-import photoFour from "@/assets/images/about/about-4.jpg";
-import photoFive from "@/assets/images/about/about-5.jpg";
+import { images } from "@/assets/generated/media.mjs";
+
+const photoOne = images["about/about-1"];
+const photoTwo = images["about/about-2"];
+const photoThree = images["about/about-3"];
+const photoFour = images["about/about-4"];
+const photoFive = images["about/about-5"];
 
 export const photos = [
   { image: photoOne, alt: "Cyprian Obi", position: "50% 45%" },

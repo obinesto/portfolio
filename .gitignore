@@ -4,6 +4,8 @@ node_modules/
 # Build
 .next/
 *.tsbuildinfo
+assets/generated/
+public/media/
 
 # Debug
 npm-debug.log*
