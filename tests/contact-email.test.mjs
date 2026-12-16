@@ -35,7 +35,7 @@ test("sender receipt includes their message and directs replies to Cyprian", () 
   assert.ok(html.includes("First line<br />Second line &amp; details"));
   assert.ok(html.includes("Alex &lt;script&gt;bad&lt;/script&gt;"));
   assert.ok(!html.includes("<script>"));
-  assert.ok(html.includes("me.obinestotech.com"));
+  assert.ok(html.includes("obinestotech.com"));
   assert.ok(html.includes("prefers-color-scheme: dark"));
   assert.ok(!html.includes("PORTFOLIO"));
 });

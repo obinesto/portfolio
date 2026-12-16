@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./styles.css";
 import { ThemeProvider } from "../providers/theme-provider";
+import { siteUrl } from "@/lib/site.mjs";
 
 const inter = localFont({
   src: "../assets/fonts/Inter-latin.woff2",
@@ -17,15 +18,20 @@ const robotoMono = localFont({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://me.obinestotech.com"),
-  title: "Cyprian Obi | Full Stack Engineer",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Cyprian Obi | Full Stack Engineer",
+    template: "%s | Cyprian Obi",
+  },
+  authors: [{ name: "Cyprian Obi", url: siteUrl }],
   description:
     "Full Stack Engineer in Nigeria, building digital products from early requirements through delivery and continued improvement. Explore selected work and get in touch.",
   openGraph: {
     title: "Cyprian Obi | Full Stack Engineer",
     description:
       "Digital products built with care, from the experience people see to the systems they depend on. Selected work by Cyprian Obi.",
-    url: "https://me.obinestotech.com",
+    url: siteUrl,
+    locale: "en_NG",
     siteName: "Cyprian Obi",
     type: "website",
     images: [
@@ -43,7 +49,6 @@ export const metadata = {
     description: "Web applications, APIs, and product engineering. Explore my work and get in touch.",
     images: ["/social-preview.png"],
   },
-  alternates: { canonical: "/" },
 };
 
 export default function RootLayout({ children }) {

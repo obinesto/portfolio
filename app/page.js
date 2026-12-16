@@ -7,10 +7,45 @@ import { Projects } from "@/components/projects/projects";
 import { Contact } from "@/components/contact/contact";
 import { Testimonials } from "@/components/testimonials/testimonials";
 import { Game } from "@/components/game/game";
+import { contactData } from "@/components/contact/data";
+import { siteUrl } from "@/lib/site.mjs";
+
+export const metadata = { alternates: { canonical: "/" } };
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Cyprian Obi",
+      url: `${siteUrl}/`,
+      image: `${siteUrl}/social-preview.png`,
+      jobTitle: "Full Stack Engineer",
+      sameAs: contactData.socials
+        .filter((social) => social.href.startsWith("https://"))
+        .map((social) => social.href),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: "Cyprian Obi",
+      url: `${siteUrl}/`,
+      inLanguage: "en",
+      publisher: { "@id": `${siteUrl}/#person` },
+    },
+  ],
+};
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <a className="skip-link left-4 top-[-100px] p-4 z-[100] fixed text-background" href="#main">
         Skip to content
       </a>
