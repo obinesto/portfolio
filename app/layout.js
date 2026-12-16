@@ -25,7 +25,7 @@ export const metadata = {
   },
   authors: [{ name: "Cyprian Obi", url: siteUrl }],
   description:
-    "Full Stack Engineer in Nigeria, building digital products from early requirements through delivery and continued improvement. Explore selected work and get in touch.",
+    "Full Stack Engineer building digital products from early requirements through delivery and continued improvement. Explore selected work and get in touch.",
   openGraph: {
     title: "Cyprian Obi | Full Stack Engineer",
     description:
