@@ -23,6 +23,7 @@ export function Nav() {
           <Avatar
             name={navData.name}
             src={navData.avatar}
+            alt={`Portrait of ${navData.name}`}
             className="h-8 w-8 bg-surface text-xs"
             sizes="32px"
           />

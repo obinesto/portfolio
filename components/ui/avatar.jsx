@@ -6,6 +6,7 @@ import Image from "next/image";
 export function Avatar({
   name = "",
   src,
+  alt = "",
   className = "h-10 w-10 bg-surface",
   sizes = "50px",
 }) {
@@ -26,7 +27,7 @@ export function Avatar({
       {source && failedSource !== source ? (
         <Image
           src={src}
-          alt=""
+          alt={alt}
           fill
           sizes={sizes}
           className="object-cover"
