@@ -7,7 +7,6 @@ const foreverConnectedImg = images["projects/forever-connected"];
 const funbxImg = images["projects/funbx"];
 const gymStudioImg = images["projects/gym-studio"];
 const ihubImg = images["projects/ihub"];
-const platfomImg = images["projects/platfom"];
 const taskManagerImg = images["projects/task-manager"];
 
 export const projectsData = {
@@ -136,17 +135,6 @@ export const projectsData = {
       technologies: ["React", "Tailwind CSS", "JavaScript"],
       link: "https://fitness-pal-cyprianobi.vercel.app/",
       source: "https://github.com/obinesto/fitness-pal",
-    },
-    {
-      id: "platfom",
-      title: "Platfom",
-      category: "Product concept / Landing page",
-      description:
-        "A responsive marketing concept for a WhatsApp messaging platform, built with typed components and animated product storytelling.",
-      image: platfomImg,
-      technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Motion"],
-      link: "https://platfom.obinestotech.com/",
-      source: "https://github.com/obinesto/platfom",
     },
   ],
   more: "https://github.com/obinesto?tab=repositories",
