@@ -1,10 +1,9 @@
 # Brand icons
 
 SVG assets come from [Simple Icons](https://simpleicons.org/).
-They use the upstream CC0 license. Brand trademarks remain with their owners.
+They use the upstream [CC0 license](LICENSE.md). Brand trademarks remain with their owners.
 
-The site serves these files locally and uses their shapes as monochrome masks.
-Releases are pinned to keep each brand shape stable.
+The portfolio uses local icons as monochrome masks. To replace an icon, look up its upstream slug and download it from the listed release to preserve the shape.
 
 | Asset | Release | Upstream slug |
 | --- | --- | --- |
